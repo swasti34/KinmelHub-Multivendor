@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- AOS CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+<div class="container my-5">
+    <!-- Heading -->
+    <div class="text-center mb-5" data-aos="fade-down" data-aos-duration="800">
+        <h1 class="fw-bold">
+            About <span class="text-primary">KinmelHub</span>
+        </h1>
+        <p class="lead text-muted">
+            Your ultimate online shopping destination – simple, secure, and made for Nepal.
+        </p>
+    </div>
+
+    <!-- Welcome Section -->
+    <section class="row align-items-center mb-5">
+        <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right" data-aos-duration="1000">
+            <p class="fs-5">
+                <strong>Welcome to KinmelHub!</strong>  
+                Shopping should be easy, enjoyable, and accessible to everyone.  
+                More than just an e-commerce site, we are a growing community of 
+                <span class="text-primary">smart shoppers</span> and 
+                <span class="text-primary">passionate sellers</span> working together to make online shopping better every day.
+            </p>
+        </div>
+        <div class="col-lg-6 text-center" data-aos="zoom-in" data-aos-duration="1000">
+<img src="{% static 'images/logos.png' %}" 
+     alt="Welcome to KinmelHub" 
+     class="img-fluid"
+     style="max-width: 250px; border-radius: 10px; transition: transform 0.3s ease;">
+
+
+</div>
+
+    </section>
+
+    <!-- Who We Are -->
+<section class="row align-items-center bg-light p-5 rounded shadow-lg mb-5 position-relative overflow-hidden">
+  <!-- Image Column -->
+  <div class="col-lg-6 text-center order-lg-2 mb-4 mb-lg-0 position-relative">
+    <!-- Container for overlapping images -->
+    <div class="position-relative" style="height: 400px; max-width: 350px; margin: 0 auto;">
+      
+      <!-- First Image -->
+      <img src="{% static 'images/swasti.jpg' %}" alt="Our Team" 
+           class="position-absolute rounded shadow-lg border border-white" 
+           style="width: 220px; top: 20px; left: 0; transform-origin: center;"
+           data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200"
+           class="floating-img">
+
+      <!-- Second Image overlapping -->
+      <img src="{% static 'images/puja.png' %}" alt="Team Work" 
+           class="position-absolute rounded shadow-lg border border-white" 
+           style="width: 180px; bottom: 20px; right: 0; transform-origin: center;"
+           data-aos="fade-up" data-aos-duration="1200" data-aos-delay="600"
+           class="floating-img">
+    </div>
+  </div>
+
+  <!-- Text Column -->
+  <div class="col-lg-6 order-lg-1" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="300">
+    <h2 class="fw-bold mb-4">
+      <i class="bi bi-people-fill text-primary"></i> Who We Are
+    </h2>
+    <p class="fs-5 mb-4">
+      KinmelHub is a Nepal-based online marketplace connecting buyers and sellers in one secure, seamless platform.  
+      From fashion and electronics to beauty products, home essentials, and daily needs – we bring everything to your fingertips.
+    </p>
+    <p class="text-muted fst-italic fs-6" data-aos="fade-up" data-aos-delay="800">
+      "Your trusted partner for quality products and hassle-free shopping."
+    </p>
+  </div>
+</section>
+
+<style>
+  img:hover {
+  transform: scale(1.05);
+}
+
+  /* Floating slow gentle animation for images */
+  .floating-img {
+    animation: floatUpDown 6s ease-in-out infinite;
+    border-radius: 15px;
+  }
+
+  .floating-img:nth-child(2) {
+    animation-delay: 3s;
+  }
+
+  @keyframes floatUpDown {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    50% {
+      transform: translateY(-15px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  /* Ensure images have smooth transition for border & shadow */
+  img.rounded.shadow-lg {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  /* On hover, images slightly scale up */
+  img.rounded.shadow-lg:hover {
+    transform: scale(1.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+  }
+</style>
+
+
+<style>
+    .hover-zoom {
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .hover-zoom:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+</style>
+
+
+    <!-- What We Offer -->
+    <section class="row align-items-center mb-5">
+        <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right" data-aos-duration="1000">
+            <h2 class="fw-semibold mb-3"><i class="bi bi-box-seam text-success"></i> What We Offer</h2>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i>A wide range of quality products</li>
+                <li class="list-group-item"><i class="bi bi-shield-lock text-success me-2"></i>Easy and secure checkout process</li>
+                <li class="list-group-item"><i class="bi bi-laptop text-success me-2"></i>User-friendly experience for both buyers and sellers</li>
+                <li class="list-group-item"><i class="bi bi-truck text-success me-2"></i>Fast delivery and reliable service</li>
+                <li class="list-group-item"><i class="bi bi-tags text-success me-2"></i>Exclusive deals and seasonal discounts</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="row align-items-center bg-light p-4 rounded shadow-sm mb-5">
+     
+        <div class="col-lg-6 order-lg-1" data-aos="fade-left" data-aos-duration="1000">
+            <h2 class="fw-semibold mb-3"><i class="bi bi-bullseye text-danger"></i> Our Mission</h2>
+            <p>
+                To empower local businesses and make online shopping simple, trustworthy, and rewarding for everyone across Nepal.
+            </p>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="row align-items-center mb-5">
+        <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right" data-aos-duration="1000">
+            <h2 class="fw-semibold mb-3"><i class="bi bi-star-fill text-warning"></i> Why Choose KinmelHub?</h2>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><i class="bi bi-geo-alt text-warning me-2"></i>Locally built with a focus on Nepali consumers</li>
+                <li class="list-group-item"><i class="bi bi-headset text-warning me-2"></i>Dedicated and friendly support team</li>
+                <li class="list-group-item"><i class="bi bi-cash-stack text-warning me-2"></i>Affordable prices for all budgets</li>
+                <li class="list-group-item"><i class="bi bi-file-earmark-text text-warning me-2"></i>Transparent policies and a customer-first approach</li>
+            </ul>
+        </div>
+      
+    </section>
+
+    <!-- Closing CTA -->
+    <div class="text-center mt-5" data-aos="fade-up" data-aos-duration="800">
+        <p class="fs-5">
+            Whether you’re here to find the best deals or grow your business,  
+            <strong>KinmelHub is here to support you every step of the way.</strong>
+        </p>
+        <p class="fst-italic">Join us today – shop smarter with KinmelHub!</p>
+        <a href="{% url 'allproduct' %}" class="btn btn-primary btn-lg mt-3">
+            <i class="bi bi-bag-fill"></i> Start Shopping
+        </a>
+    </div>
+</div>
+
+<!-- AOS JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init();
+</script>
+
+{% endblock %}

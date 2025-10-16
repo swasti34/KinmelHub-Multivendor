@@ -1,0 +1,116 @@
+{% extends 'profile_dashboard.html' %}
+{% load static %}
+
+{% block maincontent %}
+<h1 class="text-center my-4 alert alert-primary rounded-4 shadow">🧾 My Order List</h1>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <div class="table-responsive shadow rounded-4">
+        <table class="table table-hover table-bordered align-middle text-center bg-white">
+          <thead class="table-dark">
+            <tr>
+              <th>#Order ID</th>
+              <th>Product(s)</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Total</th>
+              <th>Phone</th>
+              <th>Address</th>
+              <th>Image</th>
+              <th>Payment</th>
+              <th>Rating</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in myorder %}
+              {% for item in order.order_items.all %}
+                <tr>
+                  {% if forloop.first %}
+                    <td rowspan="{{ order.order_items.count }}">{{ order.id }}</td>
+                  {% endif %}
+                  <td>{{ item.product.name }}</td>
+                  <td>Rs. {{ item.product.price }}</td>
+                  <td>{{ item.quantity }}</td>
+
+                  {% if forloop.first %}
+                    <td rowspan="{{ order.order_items.count }}">Rs. {{ order.total }}</td>
+                    <td rowspan="{{ order.order_items.count }}">{{ order.phone }}</td>
+                    <td rowspan="{{ order.order_items.count }}">{{ order.address }}</td>
+                    <td rowspan="{{ order.order_items.count }}">
+                      <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" width="60">
+                    </td>
+                    <td rowspan="{{ order.order_items.count }}">
+                      {% if order.ispay %}
+                        <span class="badge bg-success">Paid</span>
+                      {% else %}
+                        <img src="{% static 'images/khalti.png' %}" width="80" alt="Khalti Logo"><br>
+                        <a href="{% url 'initkhalti' order.id %}" class="btn btn-sm btn-outline-primary rounded-pill shadow-sm">
+                          Pay with Khalti
+                        </a>
+                      {% endif %}
+                    </td>
+                  {% endif %}
+
+                  <td>
+                    {% if item.rating %}
+                      <div class="d-flex flex-column align-items-center">
+                        <div>
+                          {% for i in star_range %}
+                            {% if i <= item.rating.rating %}
+                              <span aria-label="{{ item.rating.rating }} star" title="{{ item.rating.rating }} star">⭐</span>
+                            {% else %}
+                              <span aria-label="empty" title="empty">☆</span>
+                            {% endif %}
+                          {% endfor %}
+                          <small class="ms-1">({{ item.rating.rating }})</small>
+                        </div>
+                        <button class="btn btn-sm btn-secondary mt-1" disabled>Rated</button>
+                      </div>
+                  
+                        {% else %}
+  {% if order.ispay %}
+    <form method="post" action="{% url 'submit_rating' order.id item.product.id %}">
+          {% csrf_token %}
+          <select name="rating" required>
+            <option value="">--Select--</option>
+            <option value="1">⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="5">⭐⭐⭐⭐⭐</option>
+          </select>
+          <button type="submit">Submit</button>
+        </form>
+
+    <small class="text-muted">You can rate this product.</small>
+  {% else %}
+    <span class="text-danger">Please pay first to rate</span>
+  {% endif %}
+{% endif %}
+
+                  </td>
+                </tr>
+              {% endfor %}
+            {% empty %}
+              <tr>
+                <td colspan="10">No orders found.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show mt-3 mx-3" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+{% endblock maincontent %}

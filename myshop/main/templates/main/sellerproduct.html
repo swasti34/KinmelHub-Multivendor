@@ -1,0 +1,129 @@
+{% extends "sellerbase.html" %}
+{% load static %}
+
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="d-flex justify-content-between align-items-center mb-5 flex-wrap gap-3">
+      <h3 class="fw-bold text-primary">Your Products</h3>
+      <form method="get" class="d-flex flex-wrap gap-2">
+        <input type="text" name="search" class="form-control shadow-sm" style="max-width: 300px;" placeholder="Search your products..." value="{{ request.GET.search }}">
+        <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search"></i></button>
+      </form>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="row g-4">
+      {% for product in products %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-0 shadow-lg rounded-4 product-card hover-scale">
+          <!-- Product Image -->
+          <a href="{% url 'product_details' product.id %}">
+            <img src="{{ product.image.url }}" 
+     alt="{{ product.name }}" 
+     class="card-img-top rounded-top-4 w-100"
+     style="max-height: 300px; width: 100%; object-fit: contain; display: block; background-color: #f8f9fa;">
+
+          </a>
+
+          <div class="card-body d-flex flex-column justify-content-between">
+            <!-- Product Info -->
+            <div>
+              <h5 class="card-title text-truncate fw-semibold" title="{{ product.name }}">{{ product.name }}</h5>
+              <p class="card-text mb-2 text-muted small text-truncate">{{ product.desc|striptags }}</p>
+              <p class="mb-1"><strong>Price:</strong> Rs. {{ product.price }}</p>
+              <p class="mb-1"><strong>Availability:</strong> {{ product.availability }} / {{ product.total_quantity }}</p>
+              
+              <!-- Stock Progress -->
+              <div class="progress mb-2" style="height: 8px; border-radius: 8px;">
+                <div class="progress-bar bg-success" role="progressbar" style="width: {{ product.availability|floatformat:0 }}%;" aria-valuenow="{{ product.availability }}" aria-valuemin="0" aria-valuemax="{{ product.total_quantity }}"></div>
+              </div>
+
+              <!-- Stock Status -->
+              {% if product.availability == 0 %}
+              <span class="badge bg-danger">Out of Stock</span>
+              {% else %}
+              <span class="badge bg-success">In Stock</span>
+              {% endif %}
+
+              <!-- Seller Info -->
+               <p class="text-muted mt-2 mb-0 small">Seller: {{ product.seller.username }}</p>
+<p class="text-muted small">Location: {{ product.seller.sellerprofile.address }}</p>
+{% if product.seller.sellerprofile.latitude and product.seller.sellerprofile.longitude %}
+  <p class="text-muted small">
+    (Lat: {{ product.seller.sellerprofile.latitude }}, Lng: {{ product.seller.sellerprofile.longitude }})
+  </p>
+  <a href="https://www.google.com/maps?q={{ product.seller.sellerprofile.latitude }},{{ product.seller.sellerprofile.longitude }}" 
+     target="_blank" 
+     class="btn btn-sm btn-outline-success mt-1">
+     View on Map
+  </a>
+{% endif %}
+
+       
+              <!-- Seller Info -->
+
+
+
+            </div>
+
+            <!-- Actions -->
+            <div class="d-flex justify-content-between mt-3">
+              <a href="{% url 'editproduct' product.id %}" class="btn btn-sm btn-outline-primary px-3">
+                <i class="bi bi-pencil-square"></i> Edit
+              </a>
+              <a href="{% url 'deleteproduct' product.id %}" class="btn btn-sm btn-outline-danger px-3" onclick="return confirm('Are you sure you want to delete this product?');">
+                <i class="bi bi-trash"></i> Delete
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center text-muted mt-5">
+        <i class="bi bi-emoji-frown" style="font-size: 2.5rem;"></i>
+        <p class="mt-3">No products added yet.</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if products.has_other_pages %}
+    <nav class="mt-5" aria-label="Product page navigation">
+      <ul class="pagination justify-content-center">
+        {% if products.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ products.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">Previous</a>
+        </li>
+        {% endif %}
+
+        {% for page_num in products.paginator.page_range %}
+        <li class="page-item {% if page_num == products.number %}active{% endif %}">
+          <a class="page-link" href="?page={{ page_num }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">{{ page_num }}</a>
+        </li>
+        {% endfor %}
+
+        {% if products.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ products.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">Next</a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Optional CSS for Hover Effect -->
+<style>
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 1rem 2rem rgba(0,0,0,0.2);
+  transition: all 0.3s ease-in-out;
+}
+.hover-scale {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+</style>
+{% endblock content %}

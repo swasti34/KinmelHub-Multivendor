@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container my-5">
+    <h2 class="text-center fw-bold mb-5 pb-3 text-gradient">✨ Our Best Products ✨</h2>
+
+    <div class="row g-4">
+        {% for item in products %}
+        {% with i=item.product %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0 rounded-4 position-relative overflow-hidden">
+                
+                <!-- Product Image -->
+                <a href="{% url 'product_details' i.id %}" class="text-decoration-none">
+                    <div class="position-relative">
+                        <img src="{{ i.image.url }}" alt="{{ i.name }}" class="card-img-top rounded-top-4">
+                        {% if i.is_new %}
+                        <span class="badge bg-success position-absolute top-2 start-2">New</span>
+                        {% endif %}
+                        {% if i.mark_price > i.price %}
+                        <span class="badge bg-danger position-absolute top-2 end-2">Sale</span>
+                        {% endif %}
+                    </div>
+                </a>
+
+                <!-- Product Info -->
+                <div class="card-body d-flex flex-column">
+                    <div class="text-muted small mb-1">{{ i.brand }}</div>
+                    <h5 class="card-title fw-bold">{{ i.name }}</h5>
+                    <p class="text-secondary mb-3">{{ i.desc|truncatechars:100 }}</p>
+
+                    <!-- Seller Info & Distance -->
+                    <ul class="list-unstyled small text-muted mb-3">
+                        <li>👨‍💼 <strong>Seller:</strong> {{ i.seller.username }}</li>
+                        {% if i.seller.sellerprofile.address %}
+                        <li>🏠 <strong>Address:</strong> {{ i.seller.sellerprofile.address }}</li>
+                        {% endif %}
+                        <li>📍 <strong>Distance:</strong> 
+                            {% if item.distance %}{{ item.distance|floatformat:2 }} km{% else %}N/A{% endif %}
+                        </li>
+                    </ul>
+
+                    <!-- Map Button -->
+                    {% if i.seller.sellerprofile.latitude and i.seller.sellerprofile.longitude %}
+                    <a href="https://www.google.com/maps/dir/?api=1&origin={{ user_lat }},{{ user_lon }}&destination={{ i.seller.sellerprofile.latitude }},{{ i.seller.sellerprofile.longitude }}" 
+                       target="_blank" 
+                       class="btn btn-sm btn-outline-success mb-3">
+                       <i class="bi bi-geo-alt-fill me-1"></i> View on Map
+                    </a>
+                    {% endif %}
+
+                    <!-- Price & Add to Cart -->
+                    <div class="d-flex justify-content-between align-items-center mt-auto">
+                        <div>
+                            {% if i.mark_price > i.price %}
+                                <span class="text-muted text-decoration-line-through me-2">Rs. {{ i.mark_price }}</span>
+                            {% endif %}
+                            <span class="fw-bold text-success">Rs. {{ i.price }}</span>
+                        </div>
+                        <a href="{% url 'cart-add' i.id %}?next={{ request.path }}" class="btn btn-sm btn-outline-primary rounded-pill">
+                            <i class="fas fa-cart-plus me-1"></i> Add
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        {% endwith %}
+        {% empty %}
+        <div class="col-12 text-center text-muted mt-5">
+            <i class="bi bi-emoji-frown" style="font-size: 2.5rem;"></i>
+            <p class="mt-3">No products available at the moment.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.card:hover { transform: translateY(-5px); transition: all 0.3s ease; }
+.badge { font-size: 0.75rem; padding: 0.25em 0.5em; border-radius: 0.5rem; }
+.card-body .text-secondary { height: 3em; overflow: hidden; }
+.btn-outline-success, .btn-outline-primary { font-size: 0.85rem; padding: 0.35rem 0.8rem; }
+</style>
+
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Contact Information Section -->
+<div class="container my-5" data-aos="zoom-in-down">
+    <div class="row text-center">
+        <!-- Location -->
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="box_main shadow-sm p-4 rounded">
+                <div class="house_icon mb-3">
+                    <i class="fa-solid fa-location-dot fa-2x text-primary"></i>
+                </div>
+                <h4 class="decorate_text mb-2"><b>LOCATION</b></h4>
+                <p class="tation_text">Panauti, Nepal</p>
+                <div class="readmore_bt"><a href="#">Read More</a></div>
+            </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="box_main shadow-sm p-4 rounded">
+                <div class="house_icon mb-3">
+                    <i class="fa-solid fa-phone fa-2x text-success"></i>
+                </div>
+                <h4 class="decorate_text mb-2"><b>PHONE</b></h4>
+                <a href="tel:9862634944" class="tation_text d-block">Mobile: 9862634944</a>
+                <div class="readmore_bt"><a href="#">Read More</a></div>
+            </div>
+        </div>
+
+        <!-- Email & Social -->
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="box_main shadow-sm p-4 rounded">
+                <div class="house_icon mb-3">
+                    <i class="fa-solid fa-envelope fa-2x text-danger"></i>
+                </div>
+                <h4 class="decorate_text mb-2"><b>EMAIL</b></h4>
+                <a href="mailto:guragain.swasti@gmail.com" class="tation_text d-block">swastiguragain@gmail.com</a>
+                <div class="readmore_bt mb-3"><a href="#">Read More</a></div>
+
+                <h5 class="title text-center">Social Networking</h5>
+                <div class="icon_ho text-center mt-2">
+                    <a href="https://www.facebook.com/people/Swasti-Guragain/pfbid0fbtFxH1fgKewkKxF8kBJBMJg2D1XtS8rPbH1VCQy8g7zqBPV4gVvSgL3d2KRREHYl/" target="_blank">
+                        <i class="fa-brands fa-facebook mx-2 fa-2x"></i>
+                    </a>
+                    <a href="https://www.instagram.com/swastiguragain323/" target="_blank">
+                        <i class="fa-brands fa-instagram mx-2 fa-2x"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@swasti3232" target="_blank">
+                        <i class="fa-brands fa-tiktok mx-2 fa-2x"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Get In Touch Section -->
+<div class="container my-5" id="contact-page">
+    <div class="row justify-content-between">
+        <!-- Contact Form -->
+        <div class="col-lg-6">
+            <div class="contact-form shadow-sm p-4 rounded bg-light">
+                <h3 class="title text-center mb-4">Get In Touch</h3>
+                <form id="main-contact-form" name="contact-form" method="post">
+                    <div class="row">
+                        <div class="form-group col-md-6 mb-3">
+                            <input type="text" name="name" class="form-control" required placeholder="Name">
+                        </div>
+                        <div class="form-group col-md-6 mb-3">
+                            <input type="email" name="email" class="form-control" required placeholder="Email">
+                        </div>
+                        <div class="form-group col-md-12 mb-3">
+                            <input type="text" name="subject" class="form-control" required placeholder="Subject">
+                        </div>
+                        <div class="form-group col-md-12 mb-3">
+                            <textarea name="message" class="form-control" rows="6" required placeholder="Your Message Here"></textarea>
+                        </div>
+                        <div class="form-group col-md-12 text-end">
+                            <button type="submit" class="btn btn-primary px-4">Submit</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Google Map -->
+        <div class="col-lg-5 mt-4 mt-lg-0">
+            <h3 class="text-center mb-3"><b>OUR LOCATION</b></h3>
+            <div class="map-responsive rounded overflow-hidden shadow-sm">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14147.340828257764!2d85.5228994877337!3d27.5676244202023!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb0be389978ea3%3A0xab3d1bce032a7b99!2sKhopasi%2C%20Panauti!5e0!3m2!1sen!2snp!4v1741076652226!5m2!1sen!2snp" 
+                    width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .box_main {
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+.box_main:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+.decorate_text {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+.tation_text {
+    color: #555;
+}
+.map-responsive {
+    overflow: hidden;
+    padding-bottom: 56.25%;
+    position: relative;
+    height: 0;
+}
+.map-responsive iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+</style>
+
+
+{% endblock content %}

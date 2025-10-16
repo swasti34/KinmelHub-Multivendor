@@ -1,0 +1,292 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- SLIDER -->
+<section id="slider" class="py-5 bg-light" style="min-height: 600px;">
+    <div class="container">
+        <div id="slider-carousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                {% for i in offer %}
+                <button type="button" data-bs-target="#slider-carousel" data-bs-slide-to="{{ forloop.counter0 }}"
+                    class="{% if forloop.first %}active{% endif %}" aria-current="true"
+                    aria-label="Slide {{ forloop.counter }}"></button>
+                {% endfor %}
+            </div>
+
+            <div class="carousel-inner shadow rounded-4 overflow-hidden">
+                {% for i in offer %}
+                <div class="carousel-item {% if forloop.first %}active{% endif %}" style="min-height: 500px;">
+                    <div class="row align-items-center px-4 py-5" style="min-height: 500px;">
+                        <div class="col-md-6 animate__animated animate__fadeInLeft">
+                            <h1 class="display-4 fw-bold text-uppercase mb-3"><span class="text-primary">E</span>-SHOP</h1>
+                            <h3 class="text-dark mb-3">{{ i.title }}</h3>
+                            <p class="text-muted fs-5">{{ i.desc }}</p>
+                            <a href="#" class="btn btn-lg btn-primary px-5 py-3 rounded-pill shadow">Get it now</a>
+                        </div>
+                        <div class="col-md-6 text-center animate__animated animate__fadeInRight">
+                            <div class="position-relative">
+                                <img src="{{ i.image.url }}" alt="Product" class="img-fluid rounded shadow" style="max-height: 550px;
+    height: auto;
+    width: 100%;
+    object-fit: contain;">
+                                <img src="{% static 'images/home/pricing.png' %}" class="position-absolute top-0 end-0 badge-image" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#slider-carousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#slider-carousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORY + PRODUCTS -->
+<section class="py-5 bg-white" id="cate">
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar -->
+           <div class="col-md-3 mb-4">
+    <div class="bg-white p-4 rounded-4 shadow-sm border">
+
+        <!-- Categories -->
+        <h5 class="mb-3 border-bottom pb-2 fw-bold text-uppercase text-primary">Categories</h5>
+        <div class="accordion" id="categoryAccordion">
+            {% for i in cate %}
+            <div class="accordion-item border-0 mb-1">
+                <h2 class="accordion-header" id="heading{{i.id}}">
+                    <button class="accordion-button collapsed bg-light text-dark" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#collapse{{i.id}}"
+                            aria-expanded="false"
+                            aria-controls="collapse{{i.id}}">
+                        {{ i.title }}
+                    </button>
+                </h2>
+                <div id="collapse{{i.id}}" class="accordion-collapse collapse"
+                     data-bs-parent="#categoryAccordion">
+                    <div class="accordion-body px-3 py-2">
+                        <ul class="list-unstyled mb-0">
+                            {% for j in i.subcategory_set.all %}
+                            <li class="mb-1">
+                                <a class="text-decoration-none text-dark d-block px-2 py-1 rounded hover-bg"
+                                   href="?category={{j.id}}#cate">
+                                   {{ j.title }}
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Brands -->
+        <h5 class="mt-4 border-bottom pb-2 fw-bold text-uppercase text-primary">Brands</h5>
+        <ul class="list-group list-group-flush">
+            {% for i in br %}
+            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                <a href="?category={{request.GET.category}}&brand={{i.id}}#cate"
+                   class="text-decoration-none text-dark fw-medium">
+                    {{ i.title }}
+                </a>
+                <span class="badge bg-gradient-primary rounded-pill">{{ i.product_count }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <!-- Price Range -->
+        <h5 class="mt-4 border-bottom pb-2 fw-bold text-uppercase text-primary">Price Range</h5>
+        <div class="text-center mt-3">
+            <input type="text" class="form-range w-100" id="sl2"
+                   data-slider-min="0" data-slider-max="600"
+                   data-slider-step="5" data-slider-value="[250,450]">
+            <div class="d-flex justify-content-between mt-2">
+                <small class="text-muted">$0</small>
+                <small class="text-muted">$600</small>
+            </div>
+        </div>
+
+        <!-- Shipping Image -->
+        <div class="mt-5 text-center">
+            <img src="{% static 'images/home/shipping.jpg' %}" 
+                 class="img-fluid rounded-3 shadow-sm" 
+                 alt="Shipping Info">
+        </div>
+    </div>
+</div>
+<style>
+    .hover-bg:hover {
+    background-color: #f8f9fa;
+}
+.bg-gradient-primary {
+    background: linear-gradient(45deg, #0062E6, #33AEFF);
+    color: white;
+}
+
+</style>
+
+            <!-- Product Listing -->
+            <div class="col-md-9">
+                <h3 class="mb-4 fw-bold text-center border-bottom pb-2">Featured Products</h3>
+                <div class="row g-4">
+                    {% for i in product %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                           <a href="{% url 'product_detail' i.id %}" class="text-decoration-none">
+    <img src="{{ i.image.url }}" class="card-img-top rounded-top" alt="{{ i.name }}">
+</a>
+
+                            <div class="card-body">
+                                <h6 class="card-subtitle mb-2 text-muted">{{ i.brand }}</h6>
+                                <h5 class="card-title">{{ i.name }}</h5>
+                                <p class="card-text small text-muted text-truncate" style="max-height: 3rem;">{{ i.description }}</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div>
+                                        <span class="badge bg-danger text-decoration-line-through">Rs. {{ i.mark_price }}</span>
+                                        <span class="badge bg-success">Rs. {{ i.price }}</span>
+                                    </div>
+                                    <a href="{% url 'cart-add' i.id %}" class="btn btn-sm btn-outline-primary">
+    <i class="fas fa-cart-plus"></i> Add
+</a>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+<nav aria-label="Page navigation" class="mt-4 text-center">
+  <ul class="pagination pagination-sm d-flex justify-content-center flex-row flex-wrap">
+    {% if data.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ data.previous_page_number }}#cate" aria-label="Previous">
+          <span aria-hidden="true">&laquo; Prev</span>
+        </a>
+      </li>
+    {% endif %}
+
+    {% for n in num %}
+      <li class="page-item {% if data.number == n %}active{% endif %}">
+        <a class="page-link" href="?page={{ n }}#cate">{{ n }}</a>
+      </li>
+    {% endfor %}
+
+    {% if data.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ data.next_page_number }}#cate" aria-label="Next">
+          <span aria-hidden="true">Next &raquo;</span>
+        </a>
+      </li>
+    {% endif %}
+  </ul>
+</nav>
+
+<style>
+  .pagination {
+    gap: 6px;
+    flex-wrap: nowrap !important; /* Ensure horizontal layout */
+  }
+
+  .pagination-sm .page-link {
+    color: #444;
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 4px;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .pagination-sm .page-link:hover {
+    color: #fff;
+    background-color: #007bff;
+    border-color: #007bff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .pagination-sm .active .page-link {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+  }
+</style>
+
+
+
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STYLES -->
+<style>
+    #slider {
+        background: #fdfdfd;
+    }
+
+    .carousel-inner {
+        min-height: 500px;
+    }
+
+    .carousel-item {
+        transition: transform 0.6s ease, opacity 0.6s ease-in-out;
+    }
+
+    .badge-image {
+        width: 80px;
+        transform: translate(40%, -40%);
+    }
+
+    .btn-primary {
+        background: linear-gradient(45deg, #ff6f61, #ff9472);
+        border: none;
+        font-size: 1.1rem;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(45deg, #ff9472, #ff6f61);
+    }
+
+    .card-title {
+        font-size: 1.1rem;
+    }
+
+    .accordion-button:focus {
+        box-shadow: none;
+    }
+
+    .active .page-link {
+        background-color: #ff6f61;
+        border-color: #ff6f61;
+        color: white;
+    }
+
+    .page-link:hover {
+        background-color: #ff9472;
+        color: white;
+    }
+
+    .carousel-item h1 {
+        font-size: 2.8rem;
+    }
+
+    .carousel-item h3 {
+        font-size: 1.75rem;
+    }
+</style>
+
+{% endblock content %}

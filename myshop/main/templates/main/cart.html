@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load static %}
+{% load cart_tag %}
+{% block content %}
+<h1 class="text-center mb-5">Ordered Items</h1>
+<div class="row">
+    <!-- Left Column: Cart Items -->
+    <div class="col-md-8">
+        <a href="{% url 'cart_clear' %}"><button class="btn btn-secondary mb-2">Clear Item</button></a>
+        {% for key, value in request.session.cart.items %}
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-4">
+                        <img src="{{ value.image }}" class="img-fluid" alt="Product Image">
+                    </div>
+                    <div class="col-6">
+                        <h4 class="card-title fw-bold py-2">{{ value.name }}</h4>
+                       
+
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'item_clear' key %}"><button class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i> Remove</button></a>
+                            <div class="input-group mb-2">
+                                <a href="{% url 'item_increment' value.product_id %}">
+                                    <button class="btn btn-outline-secondary">+</button>
+                                </a>
+                                <input type="text" class="form-control text-center" value="{{ value.quantity }}" readonly>
+                                <a href="{% url 'item_decrement' value.product_id %}">
+                                    <button class="btn btn-outline-secondary">-</button>
+                                </a>
+                            </div>
+                            <p class="card-text fw-bold">Sub-Total: Rs.{{ value.price|multiply:value.quantity }}</p>
+                        </div>
+                    </div>
+                    <div class="col-2 text-end">
+                        <p class="card-text fw-bold">Rs.{{ value.price }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+       
+        {% endfor %}
+    </div>
+
+    <!-- Right Column: Order Summary -->
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="fw-bold">Order Summary</h3>
+                <hr>
+               
+                <div class="d-flex justify-content-between mb-4">
+                    <p class="fw-medium">Total:</p>
+                    <p class="fw-bold">Rs.{{cart_total_amount}}</p>
+                </div>
+                
+            </div>
+            <button class="btn btn-success w-100 py-2" data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@mdo">Order Now</button>
+        </div>
+    </div>
+</div>
+<!-- modal -->
+
+
+
+<!-- Modal -->
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" style="max-height: 80vh; overflow-y: auto;"> <!-- Set max-height and auto overflow -->
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Order Now</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form method="post" action="{% url 'myorder' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="recipient-name" class="col-form-label">Phone:</label>
+              <input type="text" name="phone" class="form-control" id="recipient-name">
+            </div>
+            <div class="mb-3">
+              <label for="message-text" class="col-form-label">Delivery Address:</label>
+              <textarea class="form-control" name="address" id="message-text"></textarea>
+            </div>
+        
+          
+          
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+         <button type="submit" class="btn btn-primary">Order Now</button></a>
+        </div>
+      </div>
+    </form>
+    </div>
+  </div>
+  
+  <!-- Custom CSS to increase modal height -->
+  <style>
+    .modal-dialog {
+      max-height: 80vh; /* Adjust height */
+      margin: auto; /* Ensure it stays centered */
+    }
+  
+    .modal-content {
+      height: 100%; /* Make the content take full height */
+    }
+  
+    .modal-body {
+      max-height: calc(80vh - 120px); /* Adjust according to your header and footer height */
+      overflow-y: auto; /* Enable scrolling if content overflows */
+    }
+  </style>
+  
+<script>
+    const myModal = document.getElementById('myModal')
+    const myInput = document.getElementById('myInput')
+
+    myModal.addEventListener('shown.bs.modal', () => {
+    myInput.focus()
+    })
+</script>
+{% endblock content %}

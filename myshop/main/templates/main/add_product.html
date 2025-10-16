@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+  <h2 class="mb-4 text-center">Add New Product</h2>
+
+  <div class="card shadow-sm p-4 mx-auto" style="max-width: 700px;">
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label for="id_name" class="form-label fw-semibold">Product Name</label>
+        {{ form.name }}
+        {% if form.name.errors %}
+          <div class="text-danger small">{{ form.name.errors }}</div>
+        {% endif %}
+      </div>
+<!-- Category -->
+<div class="mb-3">
+  <label for="id_category" class="form-label fw-semibold">Select Category</label>
+  <div class="d-flex align-items-center">
+    {{ form.category }}
+    <button type="button" class="btn btn-sm btn-outline-primary ms-2" 
+            onclick="toggleInput('newCategoryInput', 'id_category')">+ Add New</button>
+  </div>
+  <div id="newCategoryInput" class="mt-2 d-none">
+    {{ form.new_category }}
+  </div>
+  {% if form.category.errors %}
+    <div class="text-danger small">{{ form.category.errors }}</div>
+  {% endif %}
+</div>
+
+<!-- Subcategory -->
+<div class="mb-3">
+  <label for="id_subcategory" class="form-label fw-semibold">Select Subcategory</label>
+  <div class="d-flex align-items-center">
+    {{ form.subcategory }}
+    <button type="button" class="btn btn-sm btn-outline-primary ms-2" 
+            onclick="toggleInput('newSubcategoryInput', 'id_subcategory')">+ Add New</button>
+  </div>
+  <div id="newSubcategoryInput" class="mt-2 d-none">
+    {{ form.new_subcategory }}
+  </div>
+  {% if form.subcategory.errors %}
+    <div class="text-danger small">{{ form.subcategory.errors }}</div>
+  {% endif %}
+</div>
+
+<!-- Brand -->
+<div class="mb-3">
+  <label for="id_brand" class="form-label fw-semibold">Select Brand</label>
+  <div class="d-flex align-items-center">
+    {{ form.brand }}
+    <button type="button" class="btn btn-sm btn-outline-primary ms-2" 
+            onclick="toggleInput('newBrandInput', 'id_brand')">+ Add New</button>
+  </div>
+  <div id="newBrandInput" class="mt-2 d-none">
+    {{ form.new_brand }}
+  </div>
+  {% if form.brand.errors %}
+    <div class="text-danger small">{{ form.brand.errors }}</div>
+  {% endif %}
+</div>
+
+
+
+
+
+ 
+
+      <div class="mb-3">
+        <label for="id_desc" class="form-label fw-semibold">Description</label>
+        {{ form.desc }}
+        {% if form.desc.errors %}
+          <div class="text-danger small">{{ form.desc.errors }}</div>
+        {% endif %}
+      </div>
+
+
+      <div class="mb-3">
+        <label for="id_mark_price" class="form-label fw-semibold">Market Price (Rs.)</label>
+        {{ form.mark_price }}
+        {% if form.mark_price.errors %}
+          <div class="text-danger small">{{ form.mark_price.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        <label for="id_discount_percent" class="form-label fw-semibold">Discount Percent (%)</label>
+        {{ form.discount_percent }}
+        {% if form.discount_percent.errors %}
+          <div class="text-danger small">{{ form.discount_percent.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        <label for="id_availability" class="form-label fw-semibold">Availability (Quantity)</label>
+        {{ form.availability }}
+        {% if form.availability.errors %}
+          <div class="text-danger small">{{ form.availability.errors }}</div>
+        {% endif %}
+      </div>
+       <div class="mb-3">
+        <label for="id_image" class="form-label fw-semibold">Total Quantity</label>
+        {{ form.total_quantity }}
+        {% if form.total_quantity.errors %}
+          <div class="text-danger small">{{ form.total_quantity.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        <label for="id_image" class="form-label fw-semibold">Image 1</label>
+        {{ form.image }}
+        {% if form.image.errors %}
+          <div class="text-danger small">{{ form.image.errors }}</div>
+        {% endif %}
+      </div>
+     
+      <div class="mb-3">
+        <label for="id_image2" class="form-label fw-semibold">Image 2</label>
+        {{ form.image2 }}
+        {% if form.image2.errors %}
+          <div class="text-danger small">{{ form.image2.errors }}</div>
+        {% endif %}
+      </div>
+      <div class="mb-3">
+        <label for="id_image3" class="form-label fw-semibold">Image 3</label>
+        {{ form.image3 }}
+        {% if form.image3.errors %}
+          <div class="text-danger small">{{ form.image3.errors }}</div>
+        {% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 fw-semibold">Add Product</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  function toggleInput(inputDivId, selectId) {
+    const inputDiv = document.getElementById(inputDivId);
+    const select = document.getElementById(selectId);
+
+    inputDiv.classList.toggle("d-none");
+
+    if (!inputDiv.classList.contains("d-none")) {
+      // Focus on new input field
+      let input = inputDiv.querySelector("input");
+      if (input) input.focus();
+      // Clear the dropdown
+      if (select) select.selectedIndex = 0;
+    } else {
+      // Optional: focus back to dropdown
+      if (select) select.focus();
+    }
+  }
+</script>
+{% endblock content %}

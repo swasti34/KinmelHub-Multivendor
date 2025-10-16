@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+/* ---------- Main Container ---------- */
+.container1 {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 20px;
+    justify-content: center;
+    max-width: 1600px;
+    margin: 0 auto;
+    background-color: #fff;
+    gap: 30px;
+}
+
+/* ---------- Product Image Section ---------- */
+.product-image {
+    flex: 1;
+    max-width: 500px;
+    text-align: center;
+}
+
+#large-img {
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    transition: transform 0.3s ease;
+}
+
+#large-img:hover {
+    transform: scale(1.02);
+}
+
+/* ---------- Thumbnails ---------- */
+.thumbnails {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.thumb-img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.thumb-img:hover {
+    transform: scale(1.1);
+}
+
+.thumb-img.active {
+    border-color: #007bff;
+}
+
+/* ---------- Product Details ---------- */
+.product-details {
+    flex: 1;
+    max-width: 500px;
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-size: 14px;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.product-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.product-description {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.product-price {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #28a745;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #888;
+    margin-left: 10px;
+    font-weight: 400;
+}
+
+.discount {
+    background-color: #ffe6e6;
+    color: #ff4500;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 5px;
+    margin-left: 10px;
+    font-size: 14px;
+}
+
+/* ---------- Add to Cart ---------- */
+.add-to-cart {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.add-to-cart .btn {
+    background-color: #ff4500;
+    color: white;
+    padding: 10px 30px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.add-to-cart .btn:hover {
+    background-color: #e43e00;
+}
+
+.add-to-cart .btn:focus {
+    outline: 2px solid #007bff;
+}
+
+/* ---------- Zoom & Close Button ---------- */
+#close-button {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #ff4d4d;
+    color: #fff;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 100;
+}
+
+/* ---------- Responsive Design ---------- */
+@media (max-width: 768px) {
+    .container1 {
+        flex-direction: column;
+        align-items: center;
+        padding: 10px;
+    }
+    .product-image, .product-details {
+        max-width: 100%;
+    }
+    .add-to-cart {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-title {
+        font-size: 24px;
+    }
+    .product-description {
+        font-size: 14px;
+    }
+    .product-price {
+        font-size: 20px;
+    }
+    .thumb-img {
+        width: 70px;
+        height: 70px;
+    }
+}
+</style>
+
+<main class="container1" id="main" data-id="{{ product.id }}">
+    <!-- Product Images -->
+    <section class="product-image" id="productImage">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" id="large-img">
+        <div class="thumbnails">
+            <img src="{{ product.image.url }}" alt="Thumbnail 1" class="thumb-img active">
+            <img src="{{ product.image2.url }}" alt="Thumbnail 2" class="thumb-img">
+            <img src="{{ product.image3.url }}" alt="Thumbnail 3" class="thumb-img">
+        </div>
+    </section>
+
+    <!-- Product Details -->
+    <section class="product-details" id="productDetails">
+        <p class="brand-name">{{ product.brand.title }}</p>
+        <h1 class="product-title">{{ product.name }}</h1>
+        <p class="product-description">{{ product.desc|safe }}</p>
+        <div class="product-price">
+            Rs.{{ product.price }}
+            <span class="original-price">Rs.{{ product.mark_price }}</span>
+            <span class="discount">{{ product.discount_percent }}% OFF</span>
+        </div>
+
+        <div class="add-to-cart">
+            <a href="{% url 'cart-add' product.id %}?next={{ request.path }}" class="btn">
+                <i class="fas fa-cart-plus me-1"></i> Add to Cart
+            </a>
+        </div>
+    </section>
+</main>
+
+<script>
+// Thumbnail Switching
+document.querySelectorAll('.thumb-img').forEach(thumb => {
+    thumb.addEventListener('click', function () {
+        document.getElementById('large-img').src = this.src;
+        document.querySelectorAll('.thumb-img').forEach(img => img.classList.remove('active'));
+        this.classList.add('active');
+    });
+});
+
+// Zoom on main image click
+const largeImg = document.getElementById('large-img');
+largeImg.addEventListener('click', () => {
+    const container = document.getElementById('productImage');
+    const details = document.getElementById('productDetails');
+    const closeBtn = document.createElement('div');
+    closeBtn.id = 'close-button';
+    closeBtn.innerText = '✕';
+
+    container.style.flex = 'none';
+    container.style.justifyContent = 'center';
+    container.style.alignItems = 'center';
+    details.style.display = 'none';
+    container.appendChild(closeBtn);
+
+    closeBtn.addEventListener('click', () => {
+        container.style.flex = '1';
+        details.style.display = '';
+        closeBtn.remove();
+    });
+});
+</script>
+{% endblock %}

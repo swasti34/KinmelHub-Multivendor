@@ -1,0 +1,167 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* Dashboard Layout */
+.dashboard-container {
+    margin: 40px auto;
+}
+
+/* Cards */
+.card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Card Headers */
+.card h5 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Table Styling */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #fff;
+}
+.table th {
+    background-color: #4e73df;
+    color: #fff;
+    font-weight: 500;
+}
+.table td {
+    vertical-align: middle;
+}
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(78, 115, 223, 0.05);
+}
+
+/* Chart Cards */
+.chart-card {
+    padding: 30px;
+}
+
+/* Headings */
+h2 {
+    font-weight: 700;
+    color: #224abe;
+    margin-bottom: 30px;
+}
+
+/* Responsive Table Scroll */
+.table-responsive {
+    overflow-x: auto;
+}
+</style>
+
+<div class="dashboard-container container-fluid">
+
+    <h2 class="text-center">📊 Orders Dashboard</h2>
+
+    <!-- Orders Table -->
+   <!-- Orders Table -->
+<div class="card mb-5">
+    <div class="card-body">
+        <h5 class="mb-4">Orders List</h5>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>User</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Total (Rs.)</th>
+                        <th>Date</th>
+                        <th>Actions</th>  <!-- Delete column -->
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>{{ order.id }}</td>
+                        <td>{{ order.user.username }}</td>
+                        <td>{{ order.phone }}</td>
+                        <td>{{ order.address }}</td>
+                        <td>{{ order.total }}</td>
+                        <td>{{ order.date|date:"Y-m-d H:i" }}</td>
+                        <td>
+                            <a href="{% url 'delete_order' order.id %}" 
+                               class="btn btn-sm btn-delete"
+                               onclick="return confirm('Are you sure you want to delete this order?');">
+                               Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-3">No orders found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Orders Chart -->
+    <div class="card chart-card mb-5">
+        <div class="card-body">
+            <h5 class="mb-4">Daily Orders Overview</h5>
+            <canvas id="orderChart" height="120"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<!-- Pass data to JS -->
+{{ order_dates|json_script:"orderDates" }}
+{{ order_counts|json_script:"orderCounts" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const orderDates = JSON.parse(document.getElementById("orderDates").textContent);
+const orderCounts = JSON.parse(document.getElementById("orderCounts").textContent);
+
+new Chart(document.getElementById('orderChart'), {
+    type: 'line',
+    data: {
+        labels: orderDates,
+        datasets: [{
+            label: 'Orders per Day',
+            data: orderCounts,
+            borderColor: '#1cc88a',
+            backgroundColor: 'rgba(28, 200, 138, 0.2)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 5,
+            pointHoverRadius: 7,
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { 
+            legend: { display: false },
+            title: { display: true, text: 'Daily Orders Overview', font: { size: 20, weight: '600' } } 
+        },
+        scales: {
+            y: { 
+                beginAtZero: true,
+                ticks: { stepSize: 1 },
+                title: { display: true, text: 'Number of Orders', font: { size: 14 } }
+            },
+            x: { 
+                title: { display: true, text: 'Date', font: { size: 14 } } 
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}

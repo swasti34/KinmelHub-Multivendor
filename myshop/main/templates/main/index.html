@@ -1,0 +1,958 @@
+{% extends "base.html" %}
+{% load static %}
+{% load custom_filters %}
+
+{% load product_tags %}
+
+
+<head>
+  <!-- Bootstrap CSS (required for progress bar and other components) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+{% block content %}
+
+
+<style>
+  /* Gradient Background Animation */
+  #slider {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(-45deg, #3a8ef6, #a367dc, #5edfff, #82c2ff);
+    background-size: 600% 600%;
+    animation: sliderGradient 12s ease infinite;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(90, 126, 255, 0.4);
+  }
+
+  @keyframes sliderGradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Text Styling */
+  h1 {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 3.5rem;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+
+  h1 .text-gradient {
+    background: linear-gradient(to right, #00f0ff, #ff78c4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  h3 {
+    font-size: 1.8rem;
+    color: #ffffffdd;
+    font-weight: 500;
+    margin-bottom: 15px;
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: #ffffffcc;
+    line-height: 1.6;
+    max-width: 480px;
+  }
+
+  /* Fancy Button */
+  .btn-primary {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    font-weight: 600;
+    padding: 14px 36px;
+    border-radius: 50px;
+    border: none;
+    box-shadow: 0 10px 25px rgba(0, 114, 255, 0.4);
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #0072ff, #00c6ff);
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(0, 114, 255, 0.6);
+  }
+
+  /* Image Animation */
+  .carousel-item img {
+    max-height: 480px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: transform 0.8s ease-in-out;
+  }
+
+  .carousel-item.active img {
+    transform: scale(1.03);
+  }
+
+  /* Carousel Indicators */
+  .carousel-indicators [data-bs-target] {
+    background-color: #ffffffaa;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin: 0 6px;
+    transition: background-color 0.3s ease;
+  }
+
+  .carousel-indicators .active {
+    background-color: #ffffff;
+  }
+
+  /* Navigation Arrows - show on hover only */
+  .carousel-control-prev,
+  .carousel-control-next {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  #slider-carousel:hover .carousel-control-prev,
+  #slider-carousel:hover .carousel-control-next {
+    opacity: 1;
+  }
+
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    filter: drop-shadow(0 0 6px rgba(0,0,0,0.4));
+    width: 50px;
+    height: 50px;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    h1 { font-size: 2.2rem; }
+    h3 { font-size: 1.3rem; }
+    p { font-size: 1rem; }
+    .btn-primary { padding: 12px 26px; font-size: 0.95rem; }
+  }
+  @keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+
+</style>
+
+<section id="slider" class="py-5" style="min-height: 580px;">
+  <div class="container">
+    <div id="slider-carousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="2000">
+
+      <!-- Indicators -->
+      <div class="carousel-indicators">
+        {% for i in offer %}
+        <button type="button" data-bs-target="#slider-carousel" data-bs-slide-to="{{ forloop.counter0 }}"
+          class="{% if forloop.first %}active{% endif %}" aria-label="Slide {{ forloop.counter }}"></button>
+        {% endfor %}
+      </div>
+
+      <!-- Slides -->
+      <div class="carousel-inner rounded shadow">
+        {% for i in offer %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+          <div class="row align-items-center px-4 py-5">
+            <div class="col-md-6">
+              <h1 class="mb-3 fw-bold">
+                <span class="text-gradient">Kinmel</span>-Hub
+              </h1>
+              <h3 class="mb-3">{{ i.title }}</h3>
+              <p>{{ i.desc }}</p>
+              <a href="#" class="btn btn-primary">Get it now</a>
+            </div>
+            <div class="col-md-6 text-center">
+              <img src="{{ i.image.url }}" alt="Product Image" class="img-fluid">
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Controls (visible on hover only) -->
+    
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+<!-- CATEGORY + PRODUCTS -->
+<section class="py-5 bg-white" id="cate">
+  <div class="container">
+    <div class="row">
+
+    <style>
+
+    
+  /* Sidebar container styling */
+  .sidebar-container {
+    background: #fff;
+    padding: 2rem 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e3e6f0;
+  }
+
+  /* Section headings with gradient underline */
+  .sidebar-container h5 {
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #0d6efd; /* Bootstrap primary */
+    border-bottom: 3px solid;
+    border-image-slice: 1;
+    border-width: 3px;
+    border-image-source: linear-gradient(90deg, #0d6efd, #6610f2);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Accordion button styling */
+  .accordion-button {
+    background: #f8f9fa;
+    color: #212529;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    transition: background-color 0.3s ease;
+    box-shadow: inset 0 0 0 0 #0d6efd;
+  }
+  .accordion-button:not(.collapsed) {
+    background: #0d6efd;
+    color: #fff;
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+  .accordion-button:hover {
+    background-color: #0b5ed7;
+    color: #fff;
+  }
+
+  /* Subcategory links */
+  .accordion-body a {
+    display: block;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.4rem;
+    color: #495057;
+    font-weight: 500;
+    transition: all 0.25s ease-in-out;
+    position: relative;
+  }
+  .accordion-body a:hover,
+  .accordion-body a.active {
+    background: linear-gradient(90deg, #0d6efd, #6610f2);
+    color: #fff !important;
+    text-decoration: none;
+    box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+    transform: translateX(5px);
+  }
+
+  /* Dropdown styling */
+  .dropdown-toggle {
+    background: linear-gradient(90deg, #0d6efd, #6610f2);
+    color: white !important;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    box-shadow: 0 5px 15px rgba(102, 16, 242, 0.4);
+    transition: background 0.3s ease;
+  }
+  .dropdown-toggle:hover {
+    background: linear-gradient(90deg, #6610f2, #0d6efd);
+  }
+  .dropdown-menu {
+    border-radius: 0.7rem;
+    box-shadow: 0 12px 24px rgba(102, 16, 242, 0.2);
+  }
+  .dropdown-item {
+    font-weight: 600;
+    transition: background-color 0.25s ease;
+  }
+  .dropdown-item:hover,
+  .dropdown-item.active {
+    background: #0d6efd;
+    color: #fff !important;
+    box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+  }
+
+  /* Brand badge */
+  .dropdown-item .badge {
+    background: #6610f2;
+    color: #fff;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+  }
+  .dropdown-item:hover .badge {
+    background: #0d6efd;
+  }
+
+  /* Price inputs */
+  .form-control {
+    border-radius: 0.5rem;
+    border: 1px solid #ced4da;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .form-control:focus {
+    border-color: #6610f2;
+    box-shadow: 0 0 8px rgba(102, 16, 242, 0.5);
+    outline: none;
+  }
+
+  /* Submit button */
+  .btn-primary {
+    background: linear-gradient(90deg, #6610f2, #0d6efd);
+    border: none;
+    font-weight: 700;
+    border-radius: 0.5rem;
+    box-shadow: 0 5px 15px rgba(102, 16, 242, 0.6);
+    transition: background 0.3s ease;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(90deg, #0d6efd, #6610f2);
+  }
+
+  /* Hover background helper */
+  .hover-bg:hover {
+    background: rgba(102, 16, 242, 0.1);
+    transition: background 0.3s ease;
+  }
+  .card img:hover {
+  transform: scale(1.05);
+}
+.marquee span {
+  display: inline-block;
+  animation: marquee 10s linear infinite;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+.card.bg-light {
+  background: linear-gradient(to top left, #fff, #fdfdfd);
+}
+.col-md-9 {
+  background: linear-gradient(135deg, #f9f9ff 0%, #e0e7ff 100%);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(102, 16, 242, 0.1);
+  transition: background 0.4s ease;
+}
+
+/* Optional: add subtle hover glow on the whole product area */
+.col-md-9:hover {
+  background: linear-gradient(135deg, #e0e7ff 0%, #c1d5ff 100%);
+  box-shadow: 0 15px 45px rgba(102, 16, 242, 0.2);
+}
+/* Sidebar container styling */
+.sidebar-container {
+  background: #f8f9fa; /* light subtle gray */
+  border-radius: 15px;
+  padding: 1.5rem 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: background 0.3s ease;
+}
+
+/* Sidebar links hover effect */
+.sidebar-container a.hover-bg:hover {
+  background-color: #e9ecef; /* slightly darker gray on hover */
+  color: #0d6efd !important; /* bootstrap primary blue */
+  border-radius: 8px;
+}
+
+/* Main product content background */
+.col-md-9 {
+  background: linear-gradient(135deg, #f0f4ff 0%, #d9e4ff 100%);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 12px 35px rgba(13, 110, 253, 0.15);
+  transition: background 0.3s ease;
+}
+
+/* Headings styling for consistency */
+h5 {
+  font-weight: 600;
+  color: #212529;
+  margin-bottom: 1rem;
+}
+
+/* Flash Sale marquee container background */
+.marquee {
+  background: #ffe6e6; /* soft pink for attention */
+  border-radius: 15px;
+  padding: 0.5rem 0;
+}
+
+/* Flash Sale header styling */
+h3.marquee {
+  color: #b22222;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(178, 34, 34, 0.6);
+}
+
+
+
+</style>
+
+<div class="col-md-3 mb-4">
+  <div class="sidebar-container">
+    <!-- Categories -->
+    <h5>Categories</h5>
+    <div class="accordion" id="categoryAccordion">
+      {% for category in cate %}
+      <div class="accordion-item border-0 mb-3">
+        <h2 class="accordion-header" id="heading{{ category.id }}">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#collapse{{ category.id }}"
+            aria-expanded="false"
+            aria-controls="collapse{{ category.id }}">
+            {{ category.title }}
+          </button>
+        </h2>
+        <div
+          id="collapse{{ category.id }}"
+          class="accordion-collapse collapse"
+          data-bs-parent="#categoryAccordion">
+          <div class="accordion-body px-3 py-2">
+            <ul class="list-unstyled mb-0">
+              {% for subcat in category.subcategory_set.all %}
+              <li class="mb-2">
+                <a
+                  class="text-decoration-none text-dark d-block px-3 py-2 rounded hover-bg"
+                  href="?category={{ subcat.id }}#featured">{{ subcat.title }}</a>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Brands -->
+    <h5 class="mt-5">Brands</h5>
+    <div class="dropdown">
+      <button
+        class="btn dropdown-toggle w-100 text-start"
+        type="button"
+        id="brandsDropdown"
+        data-bs-toggle="dropdown"
+        aria-expanded="false">
+        {% if request.GET.brand %}
+          {% for brand in br %}
+            {% if request.GET.brand == brand.id|stringformat:"s" %}
+              {{ brand.title }}
+            {% endif %}
+          {% endfor %}
+        {% else %}
+          Select Brand
+        {% endif %}
+      </button>
+      <ul class="dropdown-menu w-100" aria-labelledby="brandsDropdown">
+        <li>
+          <a
+            class="dropdown-item {% if not request.GET.brand %}active{% endif %}"
+            href="?category={{ request.GET.category }}#featured">All Brands</a>
+        </li>
+        {% for brand in br %}
+        <li>
+          <a
+            class="dropdown-item {% if request.GET.brand == brand.id|stringformat:"s" %}active{% endif %}"
+            href="?category={{ request.GET.category }}&brand={{ brand.id }}#featured">
+            {{ brand.title }}
+            <span class="badge rounded-pill float-end">{{ brand.product_count }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <!-- Price Range -->
+    <h5 class="mt-4">Price Range</h5>
+    <form method="get" action="#featured" class="mb-3">
+      <input type="hidden" name="category" value="{{ selected_category }}">
+      <input type="hidden" name="brand" value="{{ selected_brand }}">
+
+      <input
+        type="number"
+        name="min_price"
+        placeholder="Min Price"
+        class="form-control mb-2"
+        value="{{ min_price|default_if_none:'' }}">
+      <input
+        type="number"
+        name="max_price"
+        placeholder="Max Price"
+        class="form-control mb-2"
+        value="{{ max_price|default_if_none:'' }}">
+      <button type="submit" class="btn btn-primary btn-sm w-100">Apply Filters</button>
+    </form>
+  </div>
+</div>
+
+
+
+      <!-- Main Product Content -->
+      <div class="col-md-9">
+
+       <!-- Flash Sale -->
+<style>
+  .flash-sale-carousel {
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+.flash-sale-track {
+  display: inline-flex; /* keep items in one row */
+  gap: 1rem;
+}
+
+.flash-sale-card {
+  display: inline-block;
+  width: 180px; /* adjust width to fit nicely */
+  flex: 0 0 auto;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.flash-sale-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.2);
+}
+
+/* Remove previous auto-scroll animation if width needs to be responsive */
+
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.marquee span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee 10s linear infinite;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+</style>
+
+<!-- Flash Sale Section -->
+<h3 class="marquee mb-4 fw-bold border-bottom pb-2 text-danger display-6" style="font-size: 1.8rem;">
+  <span>🔥 Flash Sale 🔥 Flash Sale 🔥 Flash Sale 🔥</span>
+</h3>
+
+<style>
+  .flash-sale-carousel {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.flash-sale-track {
+  display: flex;
+  gap: 1rem;
+  animation: marqueeScroll  15s linear infinite;
+}
+
+.flash-sale-card {
+  min-width: 180px;
+  flex: 0 0 auto;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.flash-sale-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.2);
+}
+
+/* Auto-scroll keyframes */
+@keyframes marqueeScroll  {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+</style>
+<section class="flash-sale-section py-4 bg-light">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="fw-bold text-danger">⚡ Flash Sale</h4>
+      <span class="text-muted small">Limited time offers!</span>
+    </div>
+
+    <div class="flash-sale-marquee-container overflow-hidden position-relative">
+      <div class="d-flex gap-3 flash-sale-track">
+        {% for item in flash_sale_products %}
+        <div class="card flash-sale-card border-0 shadow-sm rounded-3 position-relative overflow-hidden">
+          
+          <!-- Limited Time Badge -->
+          <div class="position-absolute top-0 end-0 bg-danger text-white px-2 py-1 rounded-start rounded-bottom shadow-sm" style="font-size: 0.65rem;">
+            Limited Time
+          </div>
+
+          <!-- Product Image -->
+          <a href="{% url 'product_details' item.id %}" class="text-decoration-none d-block p-2 bg-white">
+            <img src="{{ item.image.url }}" 
+                 alt="{{ item.name }}" 
+                 class="card-img-top rounded-top" 
+                 style="height: 150px; object-fit: contain;">
+          </a>
+
+          <!-- Product Info -->
+          <div class="card-body d-flex flex-column justify-content-between p-2">
+            <div>
+              <h6 class="text-muted mb-1">{{ item.brand }}</h6>
+              <h5 class="card-title text-truncate mb-1" title="{{ item.name }}">{{ item.name }}</h5>
+              <p class="text-muted small mb-1" style="max-height: 2rem; overflow: hidden;">{{ item.desc|striptags }}</p>
+
+              <!-- Price -->
+              <div class="mb-1">
+                {% if item.current_price < item.mark_price %}
+                  <span class="badge bg-danger text-decoration-line-through me-1" title="Original: Rs. {{ item.mark_price }}">Rs. {{ item.mark_price }}</span>
+                  <span class="badge bg-success" title="Flash Price! Updated: {{ item.last_price_update|date:'M d, Y H:i' }}">Rs. {{ item.current_price }}</span>
+                  <span class="badge bg-warning text-dark ms-1">{{ item.discount_percent }}% Off</span>
+                {% else %}
+                  <span class="badge bg-success">Rs. {{ item.mark_price }}</span>
+                {% endif %}
+              </div>
+
+              <!-- Stock -->
+              <div class="progress mb-1" style="height: 6px; border-radius: 6px;">
+                <div class="progress-bar bg-success" role="progressbar" style="width: {{ item.stock_percent }}%;" aria-valuenow="{{ item.stock_percent }}" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+              <small class="text-muted d-block mb-1">Sold: {{ item.sold_count }} / {{ item.total_quantity }} | Remaining: {{ item.availability }}</small>
+
+              <!-- Stock Status -->
+              {% if item.availability == 0 %}
+                <span class="badge bg-danger">⛔ Out of Stock</span>
+              {% elif item.availability <= 5 %}
+                <span class="badge bg-warning text-dark">⚡ Hurry! Only {{ item.availability }} left</span>
+              {% else %}
+                <span class="badge bg-success">✅ In Stock</span>
+              {% endif %}
+
+              {% if item.purchase_count >= 50 %}
+                <span class="badge bg-warning text-dark mt-1">🔥 Popular</span>
+              {% endif %}
+            </div>
+
+            <!-- Buy Button -->
+            <a href="{% url 'cart-add' item.id %}" class="btn btn-danger btn-sm mt-2 w-100 {% if item.availability == 0 %}disabled{% endif %}">
+              <i class="fas fa-bolt me-1"></i> Buy Now
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- Trending Deals Section (styled like Flash Sale) -->
+<h3 class="marquee mb-4 fw-bold border-bottom pb-2 text-danger display-6" style="font-size: 1.8rem;">
+  <span>🔥 Trending Deals 🔥 Trending Deals 🔥 Trending Deals 🔥</span>
+</h3>
+
+<div class="trending-deals-marquee-container mb-5">
+  <div class="trending-deals-marquee-track">
+    {% for deal in trending_deals %}
+    <div class="card trending-card border-0 shadow-sm hover-shadow rounded-3 position-relative overflow-hidden" style="min-width: 230px; max-width: 230px;">
+      <!-- Optional Top Rated badge -->
+      <span class="position-absolute top-0 start-0 bg-warning text-dark px-2 py-1 rounded-bottom-end fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.04rem;">
+        TOP RATED
+      </span>
+      <a href="{% url 'product_details' deal.id %}" class="text-decoration-none">
+        <img src="{{ deal.image.url }}" 
+     class="card-img-top rounded-top" 
+     alt="{{ deal.name }}" 
+     style="height: 160px; object-fit: contain; background: #fff; padding: 10px; transition: filter 0.3s ease;">
+      </a>
+      <div class="card-body d-flex flex-column justify-content-between">
+        <div>
+          <h6 class="card-subtitle mb-1 text-muted" style="font-size: 0.7rem;">{{ deal.brand }}</h6>
+          <h5 class="card-title text-truncate fw-semibold" title="{{ deal.name }}" style="font-size: 1rem;">{{ deal.name }}</h5>
+          <!-- Description could go here if available -->
+        </div>
+        <div>
+          <div class="mb-1">
+            {% if deal.mark_price and deal.mark_price > deal.price %}
+            <span class="badge bg-danger text-decoration-line-through me-1" style="font-size: 0.75rem;">Rs. {{ deal.mark_price }}</span>
+            {% endif %}
+            <span class="badge bg-success" style="font-size: 0.75rem;">Now: Rs. {{ deal.price }}</span>
+          </div>
+          {% if deal.availability is not none and deal.total_quantity is not none %}
+          <div class="progress mb-1" style="height: 6px;">
+            <div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+                 role="progressbar"
+                 style="width: {{ deal.availability }}%;"
+                 aria-valuenow="{{ deal.availability }}"
+                 aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+          <small class="text-muted d-block" style="font-size: 0.65rem;">
+            Sold: <strong>{{ deal.availability }}</strong> / {{ deal.total_quantity }}
+          </small>
+          {% if deal.availability == 0 %}
+          <div class="text-danger fw-bold" style="font-size: 0.75rem;">⛔ Out of Stock</div>
+          {% else %}
+          <div class="text-success fw-semibold" style="font-size: 0.75rem;">✅ In Stock</div>
+          {% endif %}
+          {% endif %}
+        </div>
+        <a href="{% url 'cart-add' deal.id %}" class="btn btn-danger btn-sm mt-2 w-100 shadow-sm">
+          <i class="fas fa-bolt me-1"></i> Buy Now
+        </a>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-center text-muted fst-italic" style="font-size: 0.9rem; width: 100%;">
+      ⚠️ No trending deals available at the moment.
+    </p>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+.trending-deals-marquee-container {
+  overflow-x: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.trending-deals-marquee-track {
+  display: flex;
+  gap: 1rem;
+  animation: marqueeScroll 15s linear infinite;
+  will-change: transform;
+  padding: 0.5rem;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Pause animation on hover */
+.trending-deals-marquee-container:hover .trending-deals-marquee-track {
+  animation-play-state: paused;
+}
+</style>
+
+
+
+
+
+
+
+<!-- 🎉 Featured Products Section -->
+<section id="featured" class="featured-section py-5">
+  <div class="container">
+    <h3 class="mb-5 fw-bold text-center text-white py-3 px-4 rounded shadow"
+        style="background: linear-gradient(to right, #36D1DC, #5B86E5); font-size: 2rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">
+      Featured Products
+    </h3>
+
+    {% if data.object_list %}
+    <div class="row g-4">
+      {% for product in data %}
+      <div class="col-md-6 col-lg-4"> <!-- For 6 products per row -->
+        <div class="card h-100 border-0 shadow-lg rounded-4 product-card">
+          <a href="{% url 'product_details' product.id %}" class="text-decoration-none">
+            <img src="{{ product.image.url }}" class="card-img-top rounded-top" alt="{{ product.name }}">
+          </a>
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <h6 class="card-subtitle mb-2 text-muted">{{ product.brand }}</h6>
+              <h5 class="card-title text-truncate" title="{{ product.name }}">{{ product.name }}</h5>
+              <p class="card-text small text-muted text-truncate" style="max-height: 3rem;">
+                {{ product.desc|striptags }}
+              </p>
+            </div>
+
+            <div class="mt-2">
+              <div class="mb-2">
+                <span class="badge bg-danger text-decoration-line-through me-1">Rs. {{ product.mark_price }}</span>
+                <span class="badge bg-success">Rs. {{ product.price }}</span>
+              </div>
+
+              <div class="progress mb-2" style="height: 20px;">
+                <div class="progress-bar bg-success" role="progressbar"
+                     style="width: {{ product.availability }}%;" aria-valuenow="{{ product.availability }}"
+                     aria-valuemin="0" aria-valuemax="100">
+                </div>
+              </div>
+
+              <small class="text-muted d-block mt-1">
+                Sold: <strong>{{ product.availability }}</strong> / {{ product.total_quantity }}
+              </small>
+
+              {% if product.availability == 0 %}
+              <div class="text-danger fw-bold mt-2">Out of Stock</div>
+              {% else %}
+              <div class="text-success mt-2 fw-semibold">In Stock</div>
+              {% endif %}
+            </div>
+
+            {% if not user.sellerprofile %}
+            <a href="{% url 'cart-add' product.id %}" class="btn btn-sm btn-gradient mt-3 w-100">
+              <i class="fas fa-cart-plus me-1"></i> Add to Cart
+            </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination controls -->
+  
+
+    {% else %}
+    <div class="alert alert-light text-center shadow-sm p-5 rounded border">
+      <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+      <h4 class="fw-bold text-secondary">No Products Found</h4>
+      <p class="text-muted mb-0">
+        Try changing your filters or explore other categories.
+      </p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+
+<!-- 🔥 Top Seller Products Section -->
+<section id="seller" class="topseller-section py-5">
+  <div class="container">
+    <h3 class="mb-5 fw-bold text-center text-white py-3 px-4 rounded shadow"
+        style="background: linear-gradient(to right, #36D1DC, #5B86E5); font-size: 2rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">
+      🔥 Top Seller Products
+    </h3>
+
+    <div class="row g-4">
+      {% for product in seller_products %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-0 shadow-lg rounded-4 product-card">
+          <a href="{% url 'product_details' product.id %}" class="text-decoration-none">
+            <img src="{{ product.image.url }}" class="card-img-top rounded-top" alt="{{ product.name }}">
+          </a>
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <h6 class="card-subtitle mb-2 text-muted">{{ product.brand }}</h6>
+              <h5 class="card-title text-truncate" title="{{ product.name }}">{{ product.name }}</h5>
+              <p class="card-text small text-muted text-truncate" style="max-height: 3rem;">
+                {{ product.desc|striptags }}
+              </p>
+            </div>
+
+            <div class="mt-2">
+              <div class="mb-2">
+                <span class="badge bg-danger text-decoration-line-through me-1">Rs. {{ product.mark_price }}</span>
+                <span class="badge bg-success">Rs. {{ product.price }}</span>
+              </div>
+
+              <div class="progress mb-2" style="height: 20px;">
+                <div class="progress-bar bg-success" role="progressbar"
+                     style="width: {{ product.availability }}%;" aria-valuenow="{{ product.availability }}"
+                     aria-valuemin="0" aria-valuemax="100">
+                </div>
+              </div>
+              <small class="text-muted d-block mt-1">
+                Sold: <strong>{{ product.availability }}</strong> / {{ product.total_quantity }}
+              </small>
+
+              {% if product.availability == 0 %}
+              <div class="text-danger fw-bold mt-2">Out of Stock</div>
+              {% else %}
+              <div class="text-success mt-2 fw-semibold">In Stock</div>
+              {% endif %}
+
+              <p class="text-muted mt-2 mb-0 small">Seller: {{ product.seller.username }}</p>
+            </div>
+
+           <a href="{% url 'cart-add' product.id %}" class="btn btn-sm btn-gradient mt-3 w-100">
+  <i class="fas fa-cart-plus me-1"></i> Add to Cart
+</a>
+
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center text-muted">
+        <p>No seller products available.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 💅 CSS Styling -->
+<style>
+
+
+
+
+
+/* Card hover effect */
+.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+/* Fancy Button */
+.btn-gradient {
+  background: linear-gradient(to right, #36d1dc, #5b86e5);
+  color: white;
+  border: none;
+  transition: 0.3s ease;
+}
+.btn-gradient:hover {
+  background: linear-gradient(to right, #5b86e5, #36d1dc);
+  color: white;
+}
+</style>
+
+
+
+
+
+
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+  var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+    return new bootstrap.Tooltip(tooltipTriggerEl)
+  })
+</script>
+
+{% endblock %}
